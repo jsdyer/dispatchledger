@@ -30,8 +30,20 @@ def main():
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
                 page.locator("#explore").wait_for()
+                page.locator("#period").select_option("2026-H1")
+                assert page.locator("#value2").inner_text() == "99,125"
+                assert "89,905" in page.locator("#revision").inner_text()
+                page.locator("#second").select_option("Tickets issued")
+                assert page.locator("#value2").inner_text() == "11,557"
+                page.locator("#chart button").filter(has_text="Jul–Dec 2025 report").click()
+                assert page.locator("#value2").inner_text() == "6,827"
+                page.reload()
+                page.locator("#explore").wait_for()
+                assert page.locator("#period").input_value() == "2025-H2"
+                page.locator("#period").select_option("2025-H1")
+                page.locator("#second").select_option("Public-generated calls")
                 assert page.locator("#value2").inner_text() == "89,905"
-                page.locator("#first").select_option("RCMP Halifax Regional Detachment")
+                page.locator("#first").select_option("RCMP")
                 page.locator("#second").select_option("Online reports")
                 assert page.locator("#value2").inner_text() == "422"
                 assert page.locator("#districts tbody tr").count() == 6

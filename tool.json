@@ -1,12 +1,15 @@
 {
   "id": "dispatchledger",
   "title": "Dispatch Ledger",
-  "description": "Compare Halifax police service demand by agency, reporting channel and period.",
+  "description": "Compare Halifax police calls, offences and traffic by agency and period. Explore recorded crime by patrol division.",
   "category": "disclosures",
   "tags": [
     "halifax",
     "police",
-    "service"
+    "service",
+    "crime",
+    "traffic",
+    "rcmp"
   ],
   "icon": "scroll-text",
   "url": "/dispatchledger/",
@@ -15,7 +18,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Halifax Board of Police Commissioners reports provide service counts by agency and separate district crime totals.",
+    "detail": "Halifax police board reports compare service, crime and traffic counts by agency and list recorded crime by division.",
     "cadence": "Monthly",
     "probes": [
       {

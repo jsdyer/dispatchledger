@@ -18,6 +18,7 @@ export function table(id, headings, rows) {
     row.forEach((v, i) => {
       const td = i === 0 ? document.createElement('th') : document.createElement('td');
       if (i === 0) td.scope = 'row';
+      else td.dataset.label = headings[i];
       td.textContent = v; tr.append(td);
     });
   });

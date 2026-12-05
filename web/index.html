@@ -1,3 +1,48 @@
-<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{{DESCRIPTION}}"><title>Halifax Police Service Demand Statistics · CoolCode</title><link rel="stylesheet" href="./style.css"><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{{DESCRIPTION}}">
+<title>Halifax police calls, crime and traffic statistics · Dispatch Ledger · CoolCode</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/dispatchledger/">
-</head><body data-tool="{{TOOL_ID}}"><main><nav><a href="https://coolcode.ca/">← CoolCode</a><span>Halifax Regional Municipality</span></nav><header><h1>{{TITLE}}</h1><p>How did calls to Halifax police change in the first half of the year? The opening figures combine Halifax Regional Police and RCMP calls from the public. Choose an agency to see its share.</p><div id="edition" role="status">Loading the published data…</div></header><noscript>Enable JavaScript to compare the records.</noscript><section id="explore" hidden><div class="controls"><label>Reporting agency<select id="first"></select></label><label>Service measure<select id="second"></select></label></div><div class="metrics"><div class="metric"><span id="label1"></span><strong id="value1"></strong></div><div class="metric"><span id="label2"></span><strong id="value2"></strong></div></div><p id="finding" aria-live="polite"></p><h2>Activity by service measure</h2><table id="history" aria-label="Two periods by service measure"></table><h2>Crime by patrol division</h2><p>January–June 2025. These figures count recorded crimes. Some records have no division, and district figures were extracted separately.</p><table id="districts" aria-label="Recorded crime by division"></table><details><summary>Sources and method</summary><p>Figure 1 compares public-generated calls, officer proactive calls and online reports. The combined online line differs from the sum of the two published agency lines in both years. This tool retains those figures as printed. Figures 15 and 16 provide a geographic breakdown of crime only. Call priority and calls by patrol area are unavailable in these tables.</p><a id="source" href="https://www.halifax.ca/media/91695">Board report · Figures 1, 15 and 16</a><p></p></details></section><footer><a href="{{SOURCE_URL}}">Code and documentation</a><a href="https://coolcode.ca/">CoolCode catalogue</a> <a href="https://coolcode.ca/report/?tool=dispatchledger" referrerpolicy="no-referrer">Report an issue</a></footer></main><script type="module" src="./app.mjs"></script></body></html>
+</head>
+<body data-tool="{{TOOL_ID}}"><main>
+<nav><a href="https://coolcode.ca/">← CoolCode</a><span>Halifax Regional Municipality</span></nav>
+<header><h1>{{TITLE}}</h1>
+<p>How often do people call Halifax police? Compare the same six months a year apart, then explore recorded offences, collisions and traffic tickets.</p>
+<div id="edition" role="status">Loading the published data…</div></header>
+<noscript>Enable JavaScript to compare the records.</noscript>
+<section id="explore" hidden>
+<div class="controls">
+<label>Board report<select id="period"></select></label>
+<label>Reporting agency<select id="first"></select></label>
+<label>Measure<select id="second"></select></label>
+</div>
+<div class="metrics"><div class="metric"><span id="label1"></span><strong id="value1"></strong></div><div class="metric"><span id="label2"></span><strong id="value2"></strong></div></div>
+<p id="finding" aria-live="polite"></p>
+<p id="revision" class="note"></p>
+<a id="source">Read this section in the board report (PDF)</a>
+<h2 id="chartTitle"></h2>
+<p>Each pair uses the two counts printed together in one report. Select a pair to explore its tables below.</p>
+<div id="chart"></div>
+<p class="small">All bars start at zero and share one scale. Halifax changed how it counts offences in the first 2026 report. The same period can appear with different counts across reports.</p>
+<h2 id="groupTitle"></h2>
+<p id="context"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Year-over-year comparison"><table id="history" aria-label="Two periods by measure"></table></div>
+<p id="mismatch" class="small"></p>
+<h2>Recorded crime by patrol division</h2>
+<p id="districtPeriod"></p>
+<p>These are counts of recorded offences. The reports do not break service calls down by division. Some records lack a division and the board extracts district counts separately.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Division breakdown"><table id="districts" aria-label="Recorded crime by division"></table></div>
+<p><a id="districtSource">Read the district tables (PDF)</a></p>
+<p><a id="csv" download="halifax-board-comparisons.csv">Download all comparisons (CSV)</a> · <a href="./data/edition.json" download>Full data including divisions (JSON)</a></p>
+<details><summary>How to read the figures</summary>
+<p>Public calls can come from individuals, businesses or agencies. Officer activity includes proactive assignments. Agencies can record these differently. Online submissions are listed separately. These counts cannot tell you dispatch priority or response time.</p>
+<p>The report for January–June 2026 explains the change on pages 2–3. Halifax began including all applicable violations in a file and recalculated the previous period. Compare the two columns from one edition. Avoid adding overlapping categories or combining different editions into annual totals.</p>
+<p>Changes use the printed counts. A percentage is unavailable when the earlier count was zero. Combined figures come directly from the board and can differ from the sum of the agency columns.</p>
+<p>CoolCode checks recent <a href="https://www.halifax.ca/city-hall/agendas-meetings-reports?category=150">board agendas</a> monthly. Filters stay in the page address. Opening a report takes you to Halifax.</p>
+</details></section>
+<footer><a href="{{SOURCE_URL}}">Code and documentation</a><a href="https://coolcode.ca/">CoolCode catalogue</a> <a href="https://coolcode.ca/report/?tool=dispatchledger" referrerpolicy="no-referrer">Report an issue</a></footer>
+</main><script type="module" src="./app.mjs"></script></body></html>

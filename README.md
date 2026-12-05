@@ -1,22 +1,22 @@
 # Dispatch Ledger
 
-Compare Halifax police service demand by agency, reporting channel and period. [Open the tool](https://coolcode.ca/dispatchledger/).
+Compare Halifax police calls, recorded offences and traffic. [Open the tool](https://coolcode.ca/dispatchledger/).
 
 <!-- coolcode:guide -->
-Compare public-generated calls, proactive calls and online reports from January through June in two years. Switch between regional police, the RCMP Halifax Regional Detachment and the published combined figures. The district table counts recorded crime in 2025 and uses a different unit from the service table.
+Choose a six-month Halifax police board report, an agency and one of 27 measures. Each pair of bars compares the same months a year apart using that report’s own figures. The January–June 2026 edition recalculates its 2025 comparison, so the original and later counts remain visible. Explore recorded crime across nine patrol divisions, open the source tables or download all comparisons as CSV.
 <!-- /coolcode:guide -->
 
 ## Sources and interpretation
 
-Figure 1 compares public-generated calls, officer proactive calls and online reports. The combined online line differs from the sum of the two published agency lines in both years. This tool retains those figures as printed. Figures 15 and 16 provide a geographic breakdown of crime only. Call priority and calls by patrol area are unavailable in these tables.
+The first three joint reports cover [January–June 2025](https://www.halifax.ca/media/91695), [July–December 2025](https://www.halifax.ca/media/93532) and [January–June 2026](https://www.halifax.ca/sites/default/files/documents/city-hall/boards-committees-commissions/261202bopc1031.pdf). Each includes the prior year's matching half. The first report uses Figures 1–10 and 15–19. The next two use Tables 1–10 and 14–18.
 
-The collector reads Figure 1 and Figures 15–16 of the September 3, 2025 Board of Police Commissioners report. Each run reads the reviewed document from Halifax, verifies the agency labels, checks published changes and validates the district subtotals. The schedule rechecks that report. Adding another board edition requires reviewing its tables. A future data request could ask Halifax for monthly counts by service, patrol division, priority at dispatch and status with definitions, suppression rules and no incident identifiers.
+Halifax describes its revised crime counting method on pages 2–3 of the 2026 report. The new extract includes all applicable violations on a file. The tool preserves the comparison printed in each report, including any differences between the combined counts and the two agency lines. For example, the original first-half 2025 public call count was 89,905. The 2026 report compares 99,125 against 90,992 for the prior period. Changes are calculated within each report from its printed counts.
 
-[Board report · Figures 1, 15 and 16](https://www.halifax.ca/media/91695). 
+District rows count recorded offences for the report period. The board extracts these separately and some records lack a division. Call priority, response time and dispatch counts by district are unavailable here.
 
 ## Data and maintenance
 
-The page reports the retrieval date in UTC separately from the periods of observation. The offline build uses the last validated snapshot committed in `web/data/edition.json`. The monthly Actions workflow also supports manual runs. A failed refresh exits before replacing the published edition. All filtering runs in the browser. The page downloads the edition from CoolCode and stores no selections.
+Each monthly run scans the latest page of [board agendas](https://www.halifax.ca/city-hall/agendas-meetings-reports?category=150) for joint crime and traffic statistics reports. It also rechecks earlier PDFs retained in the edition. Compatible new reports are included automatically. A changed agenda title or a long gap between successful checks may require adding a report URL to INITIAL. Unrecognized table layouts, missing periods, changed agency order, incorrect printed differences or inconsistent district row sums stop publication for review. Embedded older reports are excluded. The retrieval date is separate from the months covered. The offline build uses the last validated snapshot in `web/data/edition.json`. The page stores no selections outside the URL.
 
 Run `python3 scripts/refresh.py` to rebuild the data from source. Install Poppler for pdftotext first.
 
