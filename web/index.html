@@ -4,26 +4,47 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{{DESCRIPTION}}">
 <title>Halifax police calls, crime and traffic statistics · Dispatch Ledger · CoolCode</title>
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style.css?v=4">
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/dispatchledger/">
 </head>
 <body data-tool="{{TOOL_ID}}"><main>
-<nav><a href="https://coolcode.ca/">← CoolCode</a><span>Halifax Regional Municipality</span></nav>
+<nav><a href="https://coolcode.ca/">← CoolCode</a><a href="./results/">Halifax police reports explained</a></nav>
 <header><h1>{{TITLE}}</h1>
-<p>How often do people call Halifax police? Compare the same six months a year apart, then explore recorded offences, collisions and traffic tickets.</p>
+<p>What changed in Halifax? Compare public calls, recorded offences and traffic for the same six months a year apart.</p>
 <div id="edition" role="status">Loading the published data…</div></header>
-<noscript>Enable JavaScript to compare the records.</noscript>
+<p class="small">Start with the January–June 2026 report</p>
+<section class="stories" aria-label="Start with a question">{{STORIES}}</section>
+<noscript>Open a question above to read the figures. Enable JavaScript for the interactive charts.</noscript>
 <section id="explore" hidden>
+<div class="jump"><a href="#changes">Biggest changes</a><a href="#detail">One measure</a><a href="#places">Patrol divisions</a></div>
+<section id="changes" aria-labelledby="changeTitle">
+<h2 id="changeTitle">What changed most?</h2>
 <div class="controls">
 <label>Board report<select id="period"></select></label>
 <label>Reporting agency<select id="first"></select></label>
-<label>Measure<select id="second"></select></label>
+<label>Show<select id="group"><option value="all">All measures</option></select></label>
+<label>Rank by<select id="unit"><option value="number">Change in count</option><option value="percent">Percentage change</option></select></label>
 </div>
+<p id="rankContext"></p>
+<div class="key"><span>← Fewer</span><span>More →</span></div>
+<div id="rank"></div>
+<button id="expand" type="button" aria-expanded="false" aria-controls="rank"></button>
+<p class="small">Select a row for counts, daily averages and the agency split. Small starting counts can produce large percentage changes. Some categories overlap. A rise can reflect reporting or enforcement changes.</p>
+<a id="shareRank">Link to this chart</a>
+</section>
+<section id="detail" aria-labelledby="detailTitle"><h2 id="detailTitle" tabindex="-1">Follow one measure</h2>
+<p><a href="#changes">Change the report or agency ↑</a></p>
+<label>Choose a measure<select id="second"></select></label>
 <div class="metrics"><div class="metric"><span id="label1"></span><strong id="value1"></strong></div><div class="metric"><span id="label2"></span><strong id="value2"></strong></div></div>
 <p id="finding" aria-live="polite"></p>
+<p id="dailyNote" class="small"></p>
+<h3>How did the two agencies compare?</h3>
+<div class="scroll"><table id="agencies"></table></div>
+<p id="split"></p>
+<p class="small">Halifax Regional Police (HRP) and the RCMP serve different parts of the municipality. Counts depend on population, activity and recording practices.</p>
 <p id="revision" class="note"></p>
-<a id="source">Read this section in the board report (PDF)</a>
+<a id="source">Check these figures in the board report (PDF)</a>
 <h2 id="chartTitle"></h2>
 <p>Each pair uses the two counts printed together in one report. Select a pair to explore its tables below.</p>
 <div id="chart"></div>
@@ -32,17 +53,26 @@
 <p id="context"></p>
 <div class="scroll" tabindex="0" role="region" aria-label="Year-over-year comparison"><table id="history" aria-label="Two periods by measure"></table></div>
 <p id="mismatch" class="small"></p>
-<h2>Recorded crime by patrol division</h2>
+<p><a href="#changes">↑ Choose another comparison</a> · <a id="shareMeasure">Link to this measure</a></p>
+</section>
+<section id="places"><h2>How do the patrol divisions compare?</h2>
+<p><a href="#changes">Change the report or agency ↑</a></p>
+<label>Compare divisions by<select id="basis"><option value="count">Recorded offences</option><option value="rate">Offences per 1,000 residents</option></select></label>
+<p id="population"></p>
+<div id="placeBars"></div>
+<p id="conflict" class="note" hidden></p>
+<p><a id="rateSource">Read the population and rate table (PDF)</a> <a id="shareDistrict">Link to these divisions</a></p>
+<h3>Offences by category</h3>
 <p id="districtPeriod"></p>
 <p>These are counts of recorded offences. The reports do not break service calls down by division. Some records lack a division and the board extracts district counts separately.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Division breakdown"><table id="districts" aria-label="Recorded crime by division"></table></div>
 <p><a id="districtSource">Read the district tables (PDF)</a></p>
-<p><a id="csv" download="halifax-board-comparisons.csv">Download all comparisons (CSV)</a> · <a href="./data/edition.json" download>Full data including divisions (JSON)</a></p>
+</section><p><a id="csv" download="halifax-board-comparisons.csv">Download all comparisons (CSV)</a> · <a href="./data/edition.json" download>Full data including divisions (JSON)</a></p>
 <details><summary>How to read the figures</summary>
-<p>Public calls can come from individuals, businesses or agencies. Officer activity includes proactive assignments. Agencies can record these differently. Online submissions are listed separately. These counts cannot tell you dispatch priority or response time.</p>
+<p>Public calls can come from individuals, businesses or agencies. Officer activity includes proactive assignments. Agencies can record these differently. Online submissions are listed separately. These counts cannot tell you dispatch priority or response time. MVA means motor vehicle accident.</p>
 <p>The report for January–June 2026 explains the change on pages 2–3. Halifax began including all applicable violations in a file and recalculated the previous period. Compare the two columns from one edition. Avoid adding overlapping categories or combining different editions into annual totals.</p>
 <p>Changes use the printed counts. A percentage is unavailable when the earlier count was zero. Combined figures come directly from the board and can differ from the sum of the agency columns.</p>
 <p>CoolCode checks recent <a href="https://www.halifax.ca/city-hall/agendas-meetings-reports?category=150">board agendas</a> monthly. Filters stay in the page address. Opening a report takes you to Halifax.</p>
 </details></section>
 <footer><a href="{{SOURCE_URL}}">Code and documentation</a><a href="https://coolcode.ca/">CoolCode catalogue</a> <a href="https://coolcode.ca/report/?tool=dispatchledger" referrerpolicy="no-referrer">Report an issue</a></footer>
-</main><script type="module" src="./app.mjs"></script></body></html>
+</main><script type="module" src="./app.mjs?v=4"></script></body></html>

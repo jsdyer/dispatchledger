@@ -30,9 +30,21 @@ class BuildTests(unittest.TestCase):
         self.assertIn('&lt;img', page)
         self.assertNotIn('<img', page)
         self.assertNotIn('{{', page)
-        self.assertIn('href="./style.css"', page)
+        self.assertIn('href="./style.css?v=4"', page)
         self.assertFalse((self.root / "dist/private.txt").exists())
         self.assertTrue((self.root / "dist/.nojekyll").exists())
+
+    def test_guides_link_to_the_printed_tables(self):
+        build(self.root)
+        site=self.root/'dist'
+        self.assertEqual((site/'sitemap.xml').read_text().count('<loc>'),5)
+        for slug,number,page in [('traffic-tickets','2,433',18),('public-calls','89,905',4),('district-rates','12.3',16)]:
+            path='results/'+slug+'/'
+            self.assertIn(path,(site/'sitemap.xml').read_text())
+            doc=(site/path/'index.html').read_text()
+            self.assertIn(number,doc)
+            self.assertIn('#page='+str(page),doc)
+            self.assertIn('rel="canonical"',doc)
 
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")

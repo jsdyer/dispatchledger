@@ -71,6 +71,34 @@ def pairs(block, expected):
     raise ValueError(f"Missing rows for {expected}")
 
 
+def district_rates(block):
+    # Keep this table independent of the detailed breakdown. Some printed
+    # numerators differ, including Sheet Harbour and North Central in 2026.
+    text = clean(block.split("Figure 3")[0])
+    date = re.search(r"\b(January|February|March|April|May|June|July|August|September|October|November|December) .{0,110}?(20\d\d)\b", text)
+    if not date or "Rate per 1,000" not in text:
+        raise ValueError("Check population reference date and rate units")
+    rows = {"HRP": {}, "RCMP": {}}
+    pattern = r"\b(HRP|HRD) (Central|East|West|Sackville|Cole Harbour|Tantallon|Musquodoboit(?: Harbour)?|North Central|Sheet Harbour) ([0-9,]+) ([0-9,]+) (\d+(?:\.\d+)?)"
+    for prefix, name, population, total, rate in re.findall(pattern,text):
+        agency = "HRP" if prefix == "HRP" else "RCMP"
+        if agency == "HRP":
+            name += " Division"
+        elif name == "Sackville":
+            name = "Lower Sackville"
+        elif name == "Musquodoboit":
+            name += " Harbour"
+        pop = int(population.replace(",", ""))
+        count = int(total.replace(",", ""))
+        tolerance = 0.5 * 10 ** -len(rate.partition(".")[2])
+        if name in rows[agency] or pop <= 0 or abs(1000 * count / pop - float(rate)) > tolerance + 1e-8:
+            raise ValueError(f"Check district population and rate for {name}")
+        rows[agency][name] = dict(population=pop, count=count, rate=rate)
+    if any(set(rows[a]) != set(names) for a, names in DISTRICTS.items()):
+        raise ValueError("Incomplete district population table")
+    return dict(reference=date[1] + " " + date[2], rows=rows)
+
+
 def extract(text, source):
     text = text.replace("–", "-")
     # Later PDFs append entire older reports. Only parse the first set of tables.
@@ -115,8 +143,15 @@ def extract(text, source):
             if sum(row[:3]) != row[3]:
                 raise ValueError(f"Check district row {place}")
             districts[agency][place] = row
-    return dict(id=f"{years[0]}-H{half}", source=source, values=values, districts=districts,
-                pages=dict(service=pages[1], crime=pages[2], districts=pages[traffic-2], traffic=pages[traffic]))
+    sections = dict(service=pages[1], crime=pages[2], districts=pages[traffic-2], traffic=pages[traffic])
+    detail_pages = {a: {group:pages[n + (0 if n == 1 else i)] for group,n in
+                        zip(GROUPS,[1,2,5,8,traffic])} for i,a in enumerate(AGENCIES)}
+    report = dict(id=f"{years[0]}-H{half}", source=source, values=values, districts=districts,
+                  pages=sections, detail_pages=detail_pages)
+    if start[1] == "Table":
+        report["rates"] = district_rates(tables[13])
+        sections["rates"] = pages[13]
+    return report
 
 
 def collect(urls, read):

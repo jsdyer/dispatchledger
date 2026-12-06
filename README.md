@@ -3,7 +3,7 @@
 Compare Halifax police calls, recorded offences and traffic. [Open the tool](https://coolcode.ca/dispatchledger/).
 
 <!-- coolcode:guide -->
-Choose a six-month Halifax police board report, an agency and one of 27 measures. Each pair of bars compares the same months a year apart using that report’s own figures. The January–June 2026 edition recalculates its 2025 comparison, so the original and later counts remain visible. Explore recorded crime across nine patrol divisions, open the source tables or download all comparisons as CSV.
+Rank changes by count or percentage, then select a row to see daily averages and the two agencies side by side. Try traffic tickets in January–June 2026. The RCMP accounted for 2,433 of the 3,971 extra tickets. In the district chart, switch to rates per 1,000 residents and see why two tables disagree about Sheet Harbour.
 <!-- /coolcode:guide -->
 
 ## Sources and interpretation
@@ -14,9 +14,15 @@ Halifax describes its revised crime counting method on pages 2–3 of the 2026 r
 
 District rows count recorded offences for the report period. The board extracts these separately and some records lack a division. Call priority, response time and dispatch counts by district are unavailable here.
 
+[Three worked examples](https://coolcode.ca/dispatchledger/results/) link to the exact PDF tables and remain readable without JavaScript. The interactive [change chart](https://coolcode.ca/dispatchledger/?report=2026-H1&group=Traffic&unit=percent&measure=Tickets+issued#changes) orders rows by the size of the change in either direction. A zero starting count leaves percentage change undefined. Daily averages divide each count by the number of calendar days in that half, including February 29 when applicable. They say nothing about how calls were distributed within a day. The agency split is shown only when the printed agency rows reconcile. Opposite movements are flagged separately.
+
+The two most recent reports include a population table. Its numerator is stored separately from the district breakdown and rates retain the precision printed by Halifax. In January–June 2026, Central, North Central and Sheet Harbour have different totals in the two tables. The chart shows those differences explicitly. The first edition lacks district population figures. No denominators are borrowed across reports. These six-month counts and rates cannot measure individual risk.
+
 ## Data and maintenance
 
 Each monthly run scans the latest page of [board agendas](https://www.halifax.ca/city-hall/agendas-meetings-reports?category=150) for joint crime and traffic statistics reports. It also rechecks earlier PDFs retained in the edition. Compatible new reports are included automatically. A changed agenda title or a long gap between successful checks may require adding a report URL to INITIAL. Unrecognized table layouts, missing periods, changed agency order, incorrect printed differences or inconsistent district row sums stop publication for review. Embedded older reports are excluded. The retrieval date is separate from the months covered. The offline build uses the last validated snapshot in `web/data/edition.json`. The page stores no selections outside the URL.
+
+For an additional question page, add the example and slug in `scripts/guides.py`, register its path in `tool.json`, and test the source figures. The build writes the results index, pages and sitemap. New compatible reports appear in the interactive view independently of the dated examples.
 
 Run `python3 scripts/refresh.py` to rebuild the data from source. Install Poppler for pdftotext first.
 

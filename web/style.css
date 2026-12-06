@@ -49,3 +49,47 @@ header #edition{margin-block:12px;line-height:1.7}
   .scroll td::before{content:attr(data-label);text-align:left;font-weight:400}
   .scroll tr+tr{margin-top:14px}
 }
+header{margin:20px 0 18px}
+header h1{font-size:clamp(40px,7vw,64px)}
+header p{font-size:clamp(17px,2vw,20px)}
+.stories{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+.stories a{border-top:3px solid var(--accent);background:#fffefa;padding:.85rem;text-decoration:none;display:block}
+.stories a:hover strong{text-decoration:underline}
+.stories small,#placeBars small{display:block;color:#465754;margin-top:.3rem}
+.jump{display:flex;gap:1rem;flex-wrap:wrap;margin:1.1rem 0}
+section,[id]{scroll-margin-top:5.5rem}
+#changes,#detail,#places{margin-top:1.7rem;border-top:1px solid var(--line)}
+#changes h2,#detail h2,#places h2{margin-top:1.2rem}
+.controls{display:grid;grid-template-columns:1fr 1.25fr .8fr 1fr;font-size:15px}
+.key,#rank button,#placeBars>div{display:grid;grid-template-columns:minmax(12rem,1fr) 2fr 5rem;gap:.75rem;align-items:center}
+.key{margin-bottom:4px;font-size:.9rem;font-weight:700}
+.key span:first-child{grid-column:2;grid-row:1;justify-self:start;color:#95470f}
+.key span:last-child{grid-column:2;grid-row:1;justify-self:end;color:#086455}
+#rank button,#placeBars>div{width:100%;padding:.5rem 0;font:inherit;color:inherit;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+#rank button{cursor:pointer;min-height:46px}
+#rank button:is(:hover,[aria-pressed=true]){background:var(--wash)}
+#rank button[aria-pressed=true] span:first-child{font-weight:700}
+#rank b,#placeBars b{text-align:right}
+.balance{position:relative;height:1rem;background:#e9e7df}
+.balance::after{content:"";position:absolute;inset:-.32rem auto -.32rem 50%;width:1px;background:#40504e}
+.balance i{position:absolute;height:100%}
+.balance .down{right:50%;background:#ab5418}
+.balance .up{left:50%;background:#0d7465}
+#expand{margin-top:.85rem;font:inherit;padding:.46rem .75rem;cursor:pointer;border-radius:.25rem;border:1px solid var(--accent);background:#fffefa;color:var(--accent)}
+#placeBars .track i{background:var(--accent)}
+#rateSource{margin-right:1rem}
+#detail h3,#places h3{font-size:1.5rem}
+.story main{max-width:830px}
+.story h1{font-size:clamp(2.2rem,5vw,3.6rem)}
+.story .action{display:inline-block;background:var(--accent);color:#fff;padding:.65rem 1rem;border-radius:.25rem}
+@media(max-width:830px){.controls{grid-template-columns:1fr 1fr}.stories{grid-template-columns:1fr}.stories a{padding:.6rem}.stories small{margin:0}.key,#rank button,#placeBars>div{grid-template-columns:minmax(8rem,1fr) 1fr 4rem}}
+@media(max-width:530px){
+  .controls{grid-template-columns:1fr}.jump{font-size:.9rem;gap:.6rem}
+  .key{display:flex;justify-content:space-between}
+  #rank button,#placeBars>div{grid-template-columns:minmax(0,1fr) auto;gap:.25rem .5rem}
+  #rank button .balance,#placeBars .track{grid-column:1/-1;grid-row:2;height:.65rem;margin-bottom:.3rem}
+  #rank button .balance::after{inset-block:-.14rem}
+  #rank button b,#placeBars b{grid-column:2;grid-row:1}
+}
+#rank button small{display:block;font-weight:400;color:#435757;font-size:.84rem}
+#rank button{padding-block:.3rem;line-height:1.25}

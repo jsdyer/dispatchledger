@@ -33,7 +33,22 @@ def main():
                 page.locator("#period").select_option("2026-H1")
                 assert page.locator("#value2").inner_text() == "99,125"
                 assert "89,905" in page.locator("#revision").inner_text()
-                page.locator("#second").select_option("Tickets issued")
+                assert "547.65" in page.locator("#dailyNote").inner_text() and "181" in page.locator("#dailyNote").inner_text()
+                page.click('#expand')
+                assert page.locator('#rank button').count()==27
+                page.select_option('#group','Traffic')
+                page.select_option('#unit','percent')
+                assert '52.3%' in page.locator('#rank button').first.inner_text()
+                page.locator('#rank button').first.press('Enter')
+                assert '61.3%' in page.locator('#split').inner_text()
+                assert page.url.endswith('#detail')
+                page.select_option('#basis','rate')
+                assert '12.3' in page.inner_text('#placeBars')
+                assert '42 vs 53' in page.inner_text('#conflict')
+                page.reload()
+                page.locator('#explore').wait_for()
+                assert page.input_value('#basis')=='rate'
+                assert page.input_value('#second')=='Tickets issued'
                 assert page.locator("#value2").inner_text() == "11,557"
                 page.locator("#chart button").filter(has_text="Jul–Dec 2025 report").click()
                 assert page.locator("#value2").inner_text() == "6,827"
@@ -42,6 +57,7 @@ def main():
                 assert page.locator("#period").input_value() == "2025-H2"
                 page.locator("#period").select_option("2025-H1")
                 page.locator("#second").select_option("Public-generated calls")
+                assert page.locator('#basis option[value=rate]').evaluate('option => option.disabled')
                 assert page.locator("#value2").inner_text() == "89,905"
                 page.locator("#first").select_option("RCMP")
                 page.locator("#second").select_option("Online reports")
@@ -51,6 +67,13 @@ def main():
                 page.set_viewport_size({"width": 390, "height": 844})
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
+                page.set_viewport_size({"width":320,"height":800})
+                page.locator('.stories a').last.click()
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                page.locator('.action').click()
+                page.locator('#placeBars > div').first.wait_for()
+                assert page.input_value('#basis')=='rate'
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: project subpath, data, filters and mobile layout")

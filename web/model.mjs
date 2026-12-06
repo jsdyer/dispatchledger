@@ -20,3 +20,33 @@ export function comparisonCSV(reports) {
   }
   return rows.map(row => row.map(v => '"' + String(v).replaceAll('"','""') + '"').join(',')).join('\r\n') + '\r\n';
 }
+
+export function days(id) {
+  const year = Number(id.slice(0,4));
+  return [year-1,year].map(y => id.endsWith('2') ? 184 :
+    (Date.UTC(y,6,1)-Date.UTC(y,0,1))/86400000);
+}
+
+export function movements(report, agency, groups, category, unit) {
+  const names = groups[category] || Object.values(groups).flat();
+  const field = unit === 'percent' ? 'percent' : 'number';
+  return names.map(name => {
+    const pair = report.values[agency][name];
+    const changes = difference(pair);
+    return {name,pair,...changes,value:changes[field]};
+  }).sort((a,b) => (b.value === null ? -1 : Math.abs(b.value)) -
+                    (a.value === null ? -1 : Math.abs(a.value)) || a.name.localeCompare(b.name));
+}
+
+export function districtRows(report, agency, unit) {
+  const rows = [];
+  for (const [a,places] of Object.entries(report.districts)) {
+    if (agency !== 'Combined' && agency !== a) continue;
+    for (const [name,values] of Object.entries(places)) {
+      const rates = report.rates?.rows[a][name];
+      const value = unit === 'rate' && rates ? Number(rates.rate) : values[3];
+      rows.push({name,agency:a,values,rates,value});
+    }
+  }
+  return rows.sort((a,b)=>b.value-a.value);
+}
