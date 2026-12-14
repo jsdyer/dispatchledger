@@ -1,5 +1,5 @@
 import { el, fmt, put, start, table } from './ui.mjs';
-import { difference, periods, comparisonCSV, days, movements, districtRows } from './model.mjs?v=4';
+import { difference, periods, comparisonCSV, days, movements, districtRows, overlappingReports, reportPage, editionChanges } from './model.mjs?v=5';
 
 const agencies = {Combined:'Both agencies',HRP:'Halifax Regional Police',RCMP:'RCMP Halifax Regional Detachment'};
 function label(name) {
@@ -30,7 +30,14 @@ start(({reports,groups}) => {
   }
   const category = el('group'), unit = el('unit'), basis = el('basis');
   for (const group of Object.keys(groups)) category.add(new Option(group,group));
-  const fields = {report:reportSelect,agency:agencySelect,measure:measureSelect,group:category,unit,basis};
+  const overlaps = overlappingReports(reports);
+  const repeat = el('repeat'), repeatAgency = el('repeatAgency'), repeatGroup = el('repeatGroup');
+  for (const item of overlaps) repeat.add(new Option(item.period,item.original.id));
+  for (const [key,name] of Object.entries(agencies)) repeatAgency.add(new Option(name,key));
+  for (const group of Object.keys(groups)) repeatGroup.add(new Option(group,group));
+  el('revisionPeriodLabel').hidden = overlaps.length < 2;
+  el('revisionFilters').hidden = !overlaps.length;
+  const fields = {repeat,repeatAgency,repeatGroup,report:reportSelect,agency:agencySelect,measure:measureSelect,group:category,unit,basis};
   let expanded = query.get('rows') === 'all';
   el('expand').onclick = () => {
     expanded = !expanded;
@@ -39,6 +46,11 @@ start(({reports,groups}) => {
   };
   for (const [key,input] of Object.entries(fields)) {
     if ([...input.options].some(o => o.value === query.get(key))) input.value = query.get(key);
+  }
+  if (!query.has('repeatAgency')) repeatAgency.value = agencySelect.value;
+  if (!query.has('repeat')) {
+    const matched = overlaps.find(o => o.later.id === reportSelect.value || o.original.id === reportSelect.value);
+    if (matched) repeat.value = matched.original.id;
   }
   el('csv').href = URL.createObjectURL(new Blob([comparisonCSV(reports)],{type:'text/csv;charset=utf-8'}));
 
@@ -116,6 +128,32 @@ start(({reports,groups}) => {
       districtRows(report,agency,'count').map(r=>[r.name+' · '+r.agency,...r.values.map(fmt)]));
   }
 
+  function drawRevisions() {
+    const item = overlaps.find(o => o.original.id === repeat.value);
+    const agency = repeatAgency.value;
+    const {compared, rows} = item ? editionChanges(item, agency, groups, repeatGroup.value) : {compared:0, rows:[]};
+    el('differences').hidden = el('revisionHelp').hidden = !rows.length;
+    put('revisionCount', !item ? 'No period appears in two reports yet.' :
+      item.period + ' · ' + agencies[agency] + ' · ' + (compared ?
+        rows.length + ' of ' + compared + ' counts differ' : 'No matching counts available'));
+    if (!rows.length) return;
+    // Keep the measure selected above in view when arriving from its detail panel.
+    const selected = rows.findIndex(row => row.name === measureSelect.value);
+    if (selected > 0) rows.unshift(...rows.splice(selected,1));
+    const editions = [item.original, item.later];
+    const titles = editions.map(r => r.id.slice(0,4) + ' report');
+    table('differences',['Measure',...titles,'Difference'],
+      rows.map(r => [label(r.name),fmt(r.before),fmt(r.after),signed(r.delta)]));
+    const body = el('differences').tBodies[0];
+    rows.forEach((row,i) => editions.forEach((edition,j) => {
+      const page = reportPage(edition,agency,row.group);
+      const link = node('a',fmt(j ? row.after : row.before));
+      link.append(node('small',' · p. '+page));
+      link.href = edition.source + '#page=' + page;
+      body.rows[i].cells[j+1].replaceChildren(link);
+    }));
+  }
+
   function render(updateURL,anchor) {
     const report = reports.find(r => r.id === reportSelect.value);
     const agency = agencySelect.value, measure = measureSelect.value;
@@ -130,11 +168,12 @@ start(({reports,groups}) => {
     else url.searchParams.delete('rows');
     if (anchor) url.hash=anchor;
     if (updateURL) history.replaceState(null,'',url);
-    for (const [id,hash] of [['shareRank','changes'],['shareMeasure','detail'],['shareDistrict','places']]) {
+    for (const [id,hash] of [['shareRank','changes'],['shareMeasure','detail'],['shareDistrict','places'],['shareRevisions','revisions']]) {
       url.hash=hash; el(id).href=url.href;
     }
+    drawRevisions();
     drawRank(report,agency,dates,measure);
-    el('source').href = report.source + '#page=' + (report.detail_pages?.[agency][group] || report.pages[section]);
+    el('source').href = report.source + '#page=' + reportPage(report,agency,group);
     el('districtSource').href = report.source + '#page=' + report.pages.districts;
     dates.forEach((date,i) => { put('label'+(i+1),date); put('value'+(i+1),fmt(pair[i])); });
     put('detailTitle',label(measure)+' · '+dates[1]);
@@ -164,6 +203,25 @@ start(({reports,groups}) => {
     el('revision').hidden = !revised;
     put('revision', revised ? 'Halifax originally reported ' + fmt(old) + ' for ' + dates[0] +
       '. This comparison uses ' + fmt(pair[0]) + ', the figure in the later report.' : '');
+    if (revised) {
+      const link = node('a','Compare both reports');
+      const target = new URL(el('shareRevisions').href);
+      target.searchParams.set('repeat',original.id);
+      target.searchParams.set('repeatAgency',agency);
+      target.searchParams.set('repeatGroup',group);
+      link.href = target.href;
+      link.onclick = event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        repeat.value = original.id;
+        repeatAgency.value = agency;
+        repeatGroup.value = group;
+        render(true,'revisions');
+        el('revisionTitle').focus({preventScroll:true});
+        el('revisions').scrollIntoView();
+      };
+      el('revision').append(' ',link);
+    }
     put('chartTitle',label(measure) + ' by report');
     const max = Math.max(1,...reports.flatMap(r => r.values[agency][measure]));
     reports.forEach((r,index) => {
@@ -194,6 +252,7 @@ start(({reports,groups}) => {
     drawDistricts(report,agency,dates);
   }
   el('explore').addEventListener('change', event => {
+    if (event.target===agencySelect) repeatAgency.value = agencySelect.value;
     if (event.target===measureSelect && category.value!=='all' && !groups[category.value].includes(measureSelect.value)) category.value='all';
     if (event.target===category) {
       expanded=false;

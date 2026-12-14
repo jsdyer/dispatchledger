@@ -50,3 +50,35 @@ export function districtRows(report, agency, unit) {
   }
   return rows.sort((a,b)=>b.value-a.value);
 }
+
+// The earlier column of a later report reprints the matching half a year apart.
+export function overlappingReports(reports) {
+  const originals = new Map(reports.map(r => [periods(r.id)[1], r]));
+  return reports.flatMap(later => {
+    const [period] = periods(later.id);
+    const original = originals.get(period);
+    return original ? [{period, original, later}] : [];
+  });
+}
+
+export function reportPage(report, agency, group) {
+  const section = ({Service:'service', Traffic:'traffic'})[group] || 'crime';
+  return report.detail_pages?.[agency]?.[group] || report.pages[section];
+}
+
+export function editionChanges({original, later}, agency, groups, category) {
+  const rows = [];
+  let compared = 0;
+  for (const [group, names] of Object.entries(groups)) {
+    if (category !== 'all' && category !== group) continue;
+    for (const name of names) {
+      const before = original.values[agency]?.[name]?.[1];
+      const after = later.values[agency]?.[name]?.[0];
+      if (!Number.isInteger(before) || !Number.isInteger(after)) continue;
+      compared++;
+      if (before !== after) rows.push({name, group, before, after, delta: after - before});
+    }
+  }
+  rows.sort((a,b) => Math.abs(b.delta) - Math.abs(a.delta) || a.name.localeCompare(b.name));
+  return {compared, rows};
+}

@@ -93,3 +93,9 @@ section,[id]{scroll-margin-top:5.5rem}
 }
 #rank button small{display:block;font-weight:400;color:#435757;font-size:.84rem}
 #rank button{padding-block:.3rem;line-height:1.25}
+
+#revisions{scroll-margin-top:1rem;border-top:1px solid var(--line);margin-top:2rem}
+#revisionFilters [hidden],#revisionFilters[hidden]{display:none}
+#revisionCount{font-weight:650}
+#differences a{display:inline-block;white-space:nowrap;padding:.2rem 0}
+#differences small{font-size:.8em}

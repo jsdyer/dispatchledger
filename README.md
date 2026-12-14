@@ -3,14 +3,14 @@
 Compare Halifax police calls, recorded offences and traffic. [Open the tool](https://coolcode.ca/dispatchledger/).
 
 <!-- coolcode:guide -->
-Rank changes by count or percentage, then select a row to see daily averages and the two agencies side by side. Try traffic tickets in January–June 2026. The RCMP accounted for 2,433 of the 3,971 extra tickets. In the district chart, switch to rates per 1,000 residents and see why two tables disagree about Sheet Harbour.
+Open Same period in two reports to see where Halifax changed a count. Select either figure to check its PDF page. Try traffic tickets in January–June 2026. The RCMP accounted for 2,433 of the 3,971 extra tickets. In the district chart, switch to rates per 1,000 residents and see why two tables disagree about Sheet Harbour.
 <!-- /coolcode:guide -->
 
 ## Sources and interpretation
 
 The first three joint reports cover [January–June 2025](https://www.halifax.ca/media/91695), [July–December 2025](https://www.halifax.ca/media/93532) and [January–June 2026](https://www.halifax.ca/sites/default/files/documents/city-hall/boards-committees-commissions/261202bopc1031.pdf). Each includes the prior year's matching half. The first report uses Figures 1–10 and 15–19. The next two use Tables 1–10 and 14–18.
 
-Halifax describes its revised crime counting method on pages 2–3 of the 2026 report. The new extract includes all applicable violations on a file. The tool preserves the comparison printed in each report, including any differences between the combined counts and the two agency lines. For example, the original first-half 2025 public call count was 89,905. The 2026 report compares 99,125 against 90,992 for the prior period. Changes are calculated within each report from its printed counts.
+Halifax describes its revised crime counting method on pages 2–3 of the 2026 report. The new extract includes all applicable violations on a file. The tool preserves the comparison printed in each report, including any differences between the combined counts and the two agency lines. For example, the original first-half 2025 public call count was 89,905. The 2026 report compares 99,125 against 90,992 for the prior period. The [same-period comparison](https://coolcode.ca/dispatchledger/?repeat=2025-H1&repeatAgency=Combined&repeatGroup=Service#revisions) shows the difference of +1,087 between editions. It pairs the same agency, measure and half-year, skips missing and unchanged pairs, and shows the selected measure first. Other rows follow in order of absolute difference. The annual chart still uses the two printed counts from a single report.
 
 District rows count recorded offences for the report period. The board extracts these separately and some records lack a division. Call priority, response time and dispatch counts by district are unavailable here.
 

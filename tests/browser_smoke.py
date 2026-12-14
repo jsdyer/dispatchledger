@@ -34,6 +34,21 @@ def main():
                 assert page.locator("#value2").inner_text() == "99,125"
                 assert "89,905" in page.locator("#revision").inner_text()
                 assert "547.65" in page.locator("#dailyNote").inner_text() and "181" in page.locator("#dailyNote").inner_text()
+                page.click('#revision a')
+                assert page.input_value('#repeatGroup') == 'Service'
+                assert 'Public-generated calls' in page.locator('#differences tbody tr').first.inner_text()
+                calls = page.locator('#differences tbody tr').filter(has_text='Public-generated calls')
+                assert '89,905' in calls.inner_text() and '90,992' in calls.inner_text()
+                assert '+1,087' in calls.inner_text()
+                assert calls.locator('a').first.get_attribute('href').endswith('/91695#page=3')
+                assert calls.locator('a').last.get_attribute('href').endswith('261202bopc1031.pdf#page=4')
+                page.select_option('#repeatAgency','RCMP')
+                assert '-412' in calls.inner_text()
+                page.goto(page.locator('#shareRevisions').get_attribute('href'))
+                page.reload()
+                page.locator('#explore').wait_for()
+                assert '-412' in calls.inner_text()
+                assert page.input_value('#first') == 'Combined'
                 page.click('#expand')
                 assert page.locator('#rank button').count()==27
                 page.select_option('#group','Traffic')

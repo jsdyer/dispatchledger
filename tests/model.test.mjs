@@ -28,3 +28,19 @@ test('district ranking keeps the printed rate independent of detailed counts',()
  assert.equal(districtRows(r,'Combined','count')[0].name,'B');
  assert.equal(districtRows(r,'HRP','rate')[0].name,'A');
 });
+
+import {overlappingReports, editionChanges, reportPage} from '../web/model.mjs';
+test('same-period differences skip missing or unchanged counts and keep zero',()=>{
+  const first = {id:'2025-H1',values:{HRP:{A:[50,8], B:[0,0], C:[3,2], D:[9,null]}}};
+  const second = {id:'2026-H1',values:{HRP:{A:[3,200], B:[1,40], C:[2,4], D:[0,2]}}};
+  const items = overlappingReports([second, {id:'2025-H2'}, first]);
+  assert.equal(items.length,1);
+  assert.equal(items[0].period,'Jan–Jun 2025');
+  const groups = {Service:['A','B','C','D','E']};
+  const {rows, compared} = editionChanges(items[0], 'HRP', groups, 'all');
+  assert.equal(compared,3);
+  assert.deepEqual(rows.map(r => r.delta),[-5,1]);
+  assert.equal(editionChanges(items[0], 'RCMP', groups, 'all').compared,0);
+  assert.equal(editionChanges(items[0], 'HRP', groups, 'Traffic').compared,0);
+  assert.equal(reportPage({detail_pages:{HRP:{Traffic:19}},pages:{traffic:18}},'HRP','Traffic'),19);
+});
