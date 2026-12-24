@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Surrey extortion reports and repeat victims · Dispatch Ledger · CoolCode</title>
+<meta name="description" content="Explore Surrey Police Service reports of extortion, repeat victims, shots fired and arsons. See reporting periods and earlier figures.">
+<link rel="canonical" href="https://coolcode.ca/dispatchledger/surrey/">
+<link rel="stylesheet" href="../style.css?v=5"><link rel="stylesheet" href="./surrey.css">
+<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+<script type="module" src="./app.mjs"></script>
+</head>
+<body data-tool="dispatchledger"><main>
+<nav><a href="../">← Dispatch Ledger</a><a href="https://coolcode.ca/">CoolCode.ca</a></nav>
+<header><b>Surrey, British Columbia · Police statistics</b>
+<h1>Surrey extortion reports</h1>
+<p>How many victims faced repeated extortion? See what Surrey Police Service reported for each period.</p>
+<p class="small">No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p></header>
+<div id="loading" role="status">Loading Surrey statistics…</div>
+<noscript>Open the <a href="../data/surrey.json">saved totals</a> or enable JavaScript to compare periods.</noscript>
+<div id="app" hidden>
+<div class="choose"><label>Period and capture · UTC<select id="period"></select></label>
+<button id="link">Copy link</button><button id="save">Save all CSV ↓</button></div>
+<section id="profile" aria-live="polite">
+<div id="story"><b id="coverage"></b><h2 id="victims"></h2><div id="strip"><div></div></div><p id="share"></p></div>
+<div id="counts"></div>
+</section>
+<p id="changes" hidden></p>
+<h2>Read the totals by period</h2>
+<p>All counts start on 1 January. A full year covers twelve months. Dates can differ, so there is no percentage change between bars.</p>
+<div class="choose"><label>Measure<select id="measure"></select></label><label>Show<select id="view"><option value="years">Latest figure per year</option><option value="dates">Every reporting date</option><option value="versions">All saved versions</option></select></label></div>
+<div id="plot"></div><p class="small">Select any row for the complete figures above. A dash means Surrey Police did not supply a count. A zero is a reported value.</p>
+</div>
+<section>
+<h2>What the counts mean</h2>
+<p>Reports and victims count different things. Repeat victims are included in the victim total. The share above divides the repeat count by all reported victims. Shots fired and arsons refer to events linked to extortion. These categories can overlap.</p>
+<p>Each date is a reporting cutoff. A change between two releases could include a correction to an older report. The archive cannot establish when an incident happened. Only aggregate figures are stored. Selections stay in the browser and the shared URL fragment.</p>
+<p><a href="https://surreypolice.ca/extortions">Surrey Police Service statistics</a> · <a href="../data/surrey.json">Archive and source hashes</a></p><p id="checked" class="small"></p></section>
+<footer><a href="../">Halifax police reports</a><a href="https://github.com/jsdyer/dispatchledger">Source code</a><a href="https://coolcode.ca/report/?tool=dispatchledger" referrerpolicy="no-referrer">Report an issue</a></footer>
+</main></body></html>

@@ -1,0 +1,44 @@
+{
+  "history": [
+    {
+      "end": "2024-12-31",
+      "year": 2024,
+      "coverage": "annual",
+      "reports": 9,
+      "shots": 2,
+      "arsons": null,
+      "victims": null,
+      "repeat": null,
+      "captured": "2026-12-24T07:26:39Z",
+      "sha256": "d4a7851be4a90efedba621b82732ee2a7bfdd704818353729fc23b954dbe889a"
+    },
+    {
+      "end": "2025-12-31",
+      "year": 2025,
+      "coverage": "annual",
+      "reports": 133,
+      "shots": 49,
+      "arsons": 0,
+      "victims": 88,
+      "repeat": 37,
+      "captured": "2026-12-24T07:26:39Z",
+      "sha256": "d4a7851be4a90efedba621b82732ee2a7bfdd704818353729fc23b954dbe889a"
+    },
+    {
+      "end": "2026-12-13",
+      "year": 2026,
+      "coverage": "ytd",
+      "reports": 163,
+      "shots": 21,
+      "arsons": 5,
+      "victims": 88,
+      "repeat": 43,
+      "captured": "2026-12-24T07:26:39Z",
+      "sha256": "d4a7851be4a90efedba621b82732ee2a7bfdd704818353729fc23b954dbe889a"
+    }
+  ],
+  "checked_at": "2026-12-24T07:26:39Z",
+  "source": "https://surreypolice.ca/extortions",
+  "latest": "2026-12-13",
+  "count": 3
+}

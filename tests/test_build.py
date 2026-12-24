@@ -37,7 +37,9 @@ class BuildTests(unittest.TestCase):
     def test_guides_link_to_the_printed_tables(self):
         build(self.root)
         site=self.root/'dist'
-        self.assertEqual((site/'sitemap.xml').read_text().count('<loc>'),5)
+        self.assertEqual((site/'sitemap.xml').read_text().count('<loc>'),6)
+        self.assertIn('surrey/',(site/'sitemap.xml').read_text())
+        self.assertIn('Surrey Police Service',(site/'surrey/index.html').read_text())
         for slug,number,page in [('traffic-tickets','2,433',18),('public-calls','89,905',4),('district-rates','12.3',16)]:
             path='results/'+slug+'/'
             self.assertIn(path,(site/'sitemap.xml').read_text())

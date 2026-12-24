@@ -105,7 +105,7 @@ def write_guides(stage, tool, data):
         content = f'<p class="small">Halifax · January–June 2026</p>{body}<p><a class="action" href="{href}">{action}</a></p><p><a href="../">More questions about the reports</a></p>'
         (directory / "index.html").write_text(render(title,answer,content,path,"../../",tool))
     (folder / "index.html").write_text(render("Halifax police reports explained","Three questions from the January–June 2026 board report. Follow each calculation back to the tables.","".join(listings),"results/","../",tool))
-    paths = ["","results/"] + [f"results/{s}/" for s in stories]
+    paths = ["","results/","surrey/"] + [f"results/{s}/" for s in stories]
     (stage/"sitemap.xml").write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
         ''.join(f'<url><loc>{BASE}{path}</loc></url>' for path in paths) + '</urlset>\n')
     return ''.join(cards)

@@ -1,9 +1,10 @@
 # Dispatch Ledger
 
-Compare Halifax police calls, recorded offences and traffic. [Open the tool](https://coolcode.ca/dispatchledger/).
+Compare Halifax police calls, recorded offences and traffic, or explore [Surrey extortion figures](https://coolcode.ca/dispatchledger/surrey/). [Open the tool](https://coolcode.ca/dispatchledger/).
 
 <!-- coolcode:guide -->
 Open Same period in two reports to see where Halifax changed a count. Select either figure to check its PDF page. Try traffic tickets in January–June 2026. The RCMP accounted for 2,433 of the 3,971 extra tickets. In the district chart, switch to rates per 1,000 residents and see why two tables disagree about Sheet Harbour.
+The separate Surrey archive shows 43 repeat victims among 88 victims through December 13, 2026. The 163 reports are a different count.
 <!-- /coolcode:guide -->
 
 ## Sources and interpretation
@@ -17,6 +18,12 @@ District rows count recorded offences for the report period. The board extracts 
 [Three worked examples](https://coolcode.ca/dispatchledger/results/) link to the exact PDF tables and remain readable without JavaScript. The interactive [change chart](https://coolcode.ca/dispatchledger/?report=2026-H1&group=Traffic&unit=percent&measure=Tickets+issued#changes) orders rows by the size of the change in either direction. A zero starting count leaves percentage change undefined. Daily averages divide each count by the number of calendar days in that half, including February 29 when applicable. They say nothing about how calls were distributed within a day. The agency split is shown only when the printed agency rows reconcile. Opposite movements are flagged separately.
 
 The two most recent reports include a population table. Its numerator is stored separately from the district breakdown and rates retain the precision printed by Halifax. In January–June 2026, Central, North Central and Sheet Harbour have different totals in the two tables. The chart shows those differences explicitly. The first edition lacks district population figures. No denominators are borrowed across reports. These six-month counts and rates cannot measure individual risk.
+
+## Surrey extortion figures
+
+[Surrey Police Service](https://surreypolice.ca/extortions) publishes aggregate reports, victims, repeat victims, related shots fired and arsons. Each row begins January 1. Historical annual totals use a December 31 end date. The 2024 release supplies only reports and shots fired. The initial 2025 annual record shows 133 reports, 88 victims including 37 repeat victims, 49 shots fired and zero arsons. The initial December 13, 2026 cutoff has 163 reports, 88 victims including 43 repeat victims, 21 shots fired and five arsons. A repeat share uses victims as its denominator. We never treat a missing figure as zero, infer incident dates or calculate a percentage change across unequal periods.
+
+Use `python3 scripts/surrey.py` weekly, independently of the Halifax PDF refresh. It requires only the Python standard library. It parses the first statistics list under each relevant heading, excluding the separate media-relations totals. The saved web/data/surrey.json retains each reporting cutoff, the UTC time a value first appeared and source page hash. A same-cutoff correction appends a version. A missing previous year stays in the archive at the annual reset. A backward latest date or malformed list stops publication. Verify new labels in the parser and tests before retrying. Selections stay in the URL fragment. CSV includes every saved version.
 
 ## Data and maintenance
 

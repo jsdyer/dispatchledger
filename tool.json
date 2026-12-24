@@ -1,7 +1,7 @@
 {
   "id": "dispatchledger",
   "title": "Dispatch Ledger",
-  "description": "See what changed most in Halifax police reports. Compare daily calls, traffic tickets and recorded offences by agency, or switch between patrol division counts and rates per 1,000 residents.",
+  "description": "Compare Halifax police calls, tickets and recorded offences by agency or patrol division. Explore a separate archive of Surrey extortion reports and repeat victim counts.",
   "category": "disclosures",
   "tags": [
     "halifax",
@@ -17,7 +17,11 @@
     "collision statistics",
     "Sheet Harbour",
     "Lower Sackville",
-    "Cole Harbour"
+    "Cole Harbour",
+    "Surrey",
+    "extortion",
+    "repeat victims",
+    "shots fired"
   ],
   "icon": "scroll-text",
   "url": "/dispatchledger/",
@@ -26,11 +30,11 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Halifax police board reports give six-month comparisons. The two later reports include district population estimates and rates for selected offences.",
-    "cadence": "Monthly",
+    "detail": "Halifax police board reports give six-month comparisons. Surrey Police Service reports aggregate extortion figures by calendar year and year to date.",
+    "cadence": "Monthly for Halifax, weekly for Surrey",
     "probes": [
       {
-        "label": "Data retrieved",
+        "label": "Halifax data retrieved",
         "url": "https://coolcode.ca/dispatchledger/data/edition.json",
         "path": [
           "retrieved"
@@ -43,7 +47,7 @@
         }
       },
       {
-        "label": "Coverage",
+        "label": "Halifax coverage",
         "url": "https://coolcode.ca/dispatchledger/data/edition.json",
         "path": [
           "start"
@@ -51,6 +55,19 @@
         "end_path": [
           "end"
         ]
+      },
+      {
+        "label": "Surrey statistics checked",
+        "url": "https://coolcode.ca/dispatchledger/data/surrey.json",
+        "path": [
+          "checked_at"
+        ],
+        "count_at": {
+          "path": [
+            "count"
+          ],
+          "unit": "archived Surrey records"
+        }
       }
     ]
   },
